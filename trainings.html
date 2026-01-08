@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training & Development - SETH Consulting Ghana Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="MGA Logo" onerror="this.style.display='none'"> 
+            <div>TRIVENTIS CONSULTING <span>LTD</span></div>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html" class="nav-link">Services <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="strategy.html">Strategy & Leadership</a></li>
+                    <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                    <li><a href="hr-solutions.html">HR Solutions</a></li>
+                    <li><a href="research-development.html">Research & Development</a></li>
+                    <li><a href="sales-outsourcing.html">Sales Outsourcing</a></li>
+                </ul>
+            </li>
+            <li><a href="trainings.html" class="nav-link active">Trainings</a></li>
+            <li><a href="careers.html" class="nav-link">Careers</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="search-icon" id="searchIcon"><i class="fas fa-search"></i></div>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+
+        <div class="search-box" id="searchBox">
+            <div class="container">
+                <input type="text" placeholder="Type here to search...">
+                <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="page-header" style="background-image: linear-gradient(rgba(13, 44, 86, 0.85), rgba(13, 44, 86, 0.85)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+    <div class="container">
+        <h1 class="text-3d">Training & Capacity Building</h1>
+        <p style="font-size: 1.1rem; opacity: 0.9;">Empowering professionals with the skills to lead, innovate, and execute.</p>
+    </div>
+</section>
+
+<div class="container section-padding">
+    <div class="section-title">
+        <h2>Upcoming Workshops</h2>
+        <p class="section-subtitle">Join our open-enrollment sessions designed for ambitious professionals.</p>
+    </div>
+
+    <div class="filter-tabs" id="filterContainer">
+        <button class="tab-btn active" data-filter="all">All Events</button>
+        <button class="tab-btn" data-filter="Leadership">Leadership</button>
+        <button class="tab-btn" data-filter="HR">HR & Compliance</button>
+        <button class="tab-btn" data-filter="Sales">Sales</button>
+    </div>
+
+    <div class="training-grid" id="trainingGrid">
+        <div class="loading-spinner" id="trainingLoader" style="text-align:center; padding: 40px; color:#666; grid-column: 1/-1;">
+            Loading upcoming trainings...
+        </div>
+    </div>
+</div>
+
+<section class="corporate-section">
+    <div class="container corp-layout">
+        <div class="corp-text">
+            <h2>Custom Corporate Solutions</h2>
+            <p>While our open workshops are excellent for individuals, organizations often have unique challenges that require a tailored approach.</p>
+            <p>We conduct a <strong>Training Needs Analysis (TNA)</strong> to identify skills gaps in your workforce and design a curriculum specifically for your team.</p>
+            <ul style="margin-top: 20px; list-style: none;">
+                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> On-site training at your premises</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> Customized case studies relevant to your industry</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--secondary-color);"></i> Pre and Post-training assessments</li>
+            </ul>
+            <br>
+            <a href="contact.html" class="btn">Request a Proposal</a>
+        </div>
+        <div class="corp-img">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Corporate Training">
+        </div>
+    </div>
+</section>
+
+<div class="container section-padding">
+    <h2>Training Gallery</h2>
+    <p class="section-subtitle">A glimpse into our interactive sessions.</p>
+    
+    <div class="gallery-strip">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Training 1"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Training 2"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Training 3"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558403194-611308249627?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Training 4"></div>
+    </div>
+</div>
+
+<footer id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-logo">SETH Consulting</h3>
+                <p>Delivering excellence in HR, Management, and Strategic Training across Ghana and beyond.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="trainings.html">Trainings</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <span>Accra, Ghana</span></li>
+                    <li><i class="fas fa-phone-alt"></i> <a href="tel:+233000000000">+233 (0) 00 000 0000</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@mgaconsulting.com">info@mgaconsulting.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SETH Consulting Ghana. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/233243784721" target="_blank" class="float-btn whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+</a>
+<a href="#" class="float-btn scroll-top-btn" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+   const firebaseConfig = {
+  apiKey: "AIzaSyCkjpjzpHUGSOi6D2vGrZtRmyBqmFYgqME",
+  authDomain: "seth-consulting-gh-8ee83.firebaseapp.com",
+  projectId: "seth-consulting-gh-8ee83",
+  storageBucket: "seth-consulting-gh-8ee83.firebasestorage.app",
+  messagingSenderId: "396369789678",
+  appId: "1:396369789678:web:e321326688db45ea0de9ff"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 2. Load Trainings
+    async function loadTrainings() {
+        const grid = document.getElementById('trainingGrid');
+        const loader = document.getElementById('trainingLoader');
+        
+        try {
+            const q = query(collection(db, "trainings")); 
+            const querySnapshot = await getDocs(q);
+
+            if (querySnapshot.empty) {
+                loader.innerHTML = "No upcoming trainings scheduled.";
+                return;
+            }
+
+            loader.style.display = 'none';
+            let allCardsHTML = ""; // Improve performance by building string first
+
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                const day = data.day || "01";
+                const month = data.month || "JAN";
+                const category = data.category || "General"; 
+
+                // We normalize the category to lowercase for the data attribute to make filtering easier
+                // e.g., "Human Resources" becomes "human resources"
+                const safeCategory = category.toLowerCase();
+
+                allCardsHTML += `
+                <div class="training-card" data-category="${safeCategory}">
+                    <div class="card-image">
+                        <img src="${data.image_url || 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7'}" alt="${data.title}">
+                        <div class="date-badge">
+                            <span class="day">${day}</span>
+                            <span class="month">${month}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-category">${category}</span>
+                        <h3>${data.title}</h3>
+                        <p>${data.description}</p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-clock"></i> ${data.duration || '1 Day'}</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${data.location || 'Accra'}</span>
+                        </div>
+                        <a href="contact.html?training=${encodeURIComponent(data.title)}" class="btn">Register Now</a>
+                    </div>
+                </div>
+                `;
+            });
+
+            grid.innerHTML = allCardsHTML; // Write to DOM once
+            initFilters(); // Turn on the filter buttons
+
+        } catch (error) {
+            console.error("Error loading trainings:", error);
+            loader.innerHTML = "Unable to load training schedule.";
+        }
+    }
+
+    // 3. Robust Filter Logic
+    function initFilters() {
+        const buttons = document.querySelectorAll('.tab-btn');
+        const cards = document.querySelectorAll('.training-card');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 1. Update Active Button Visuals
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // 2. Get filter value (convert to lowercase)
+                const filter = btn.getAttribute('data-filter').toLowerCase();
+
+                // 3. Show/Hide Cards
+                cards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category'); // already lowercase
+                    
+                    if (filter === 'all') {
+                        card.style.display = 'flex';
+                    } 
+                    // Special check for HR because "hr" is not inside "human resources"
+                    else if (filter === 'hr' && (cardCategory.includes('human') || cardCategory.includes('hr'))) {
+                         card.style.display = 'flex';
+                    }
+                    // Standard check (e.g. "sales" matches "sales & marketing")
+                    else if (cardCategory.includes(filter)) {
+                        card.style.display = 'flex';
+                    } 
+                    else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+
+    loadTrainings();
+</script>
+</body>
+</html>

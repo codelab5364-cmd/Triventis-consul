@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - SETH Consulting Ghana Limited</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 3000;
+            display: none; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.show { opacity: 1; }
+        
+        .modal-box {
+            background: white; width: 600px; max-width: 90%; padding: 30px;
+            border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            transform: translateY(20px); transition: transform 0.3s ease;
+            position: relative; max-height: 90vh; overflow-y: auto;
+        }
+        .modal-overlay.show .modal-box { transform: translateY(0); }
+
+        .modal-header { border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { margin: 0; color: #0d2c56; }
+        .close-modal { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999; }
+        
+        .modal-form label { display: block; font-weight: 600; margin-bottom: 5px; color: #333; }
+        .modal-form input, .modal-form textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 15px; font-family: inherit; }
+        .modal-form textarea { height: 100px; resize: vertical; }
+
+        .btn-apply-submit {
+            background: #27ae60; color: white; border: none; padding: 12px 20px;
+            width: 100%; font-size: 1rem; border-radius: 5px; cursor: pointer;
+            transition: 0.3s; font-weight: 600; margin-top: 20px;
+        }
+        .btn-apply-submit:hover { background: #219150; }
+        .btn-apply-submit:disabled { background: #95a5a6; cursor: not-allowed; }
+
+        /* --- JOB DETAILS STYLES --- */
+        .detail-section { margin-bottom: 20px; }
+        .detail-section h4 { color: #cda434; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; display: inline-block; }
+        .requirements-list { padding-left: 20px; line-height: 1.6; color: #444; }
+        .requirements-list li { margin-bottom: 8px; }
+        .job-meta-details span { margin-right: 15px; color: #666; font-size: 0.95rem; display: inline-block; margin-bottom: 5px; }
+
+        /* --- JOB CARD LAYOUT --- */
+        .job-card {
+            background: white; border: 1px solid #eee; border-radius: 8px; padding: 30px; margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .job-card:hover { transform: translateY(-5px); border-left: 5px solid #cda434; }
+        
+        .btn {
+            background-color: #0d2c56; color: white; padding: 10px 20px; border: none; 
+            border-radius: 5px; cursor: pointer; text-decoration: none; transition: 0.3s;
+        }
+        .btn:hover { background-color: #1a4a8a; }
+
+        @media (max-width: 768px) {
+            .job-card { flex-direction: column; align-items: flex-start; text-align: left; }
+            .job-card .btn { margin-top: 20px; width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+           <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="SETH Consulting Logo" onerror="this.style.display='none'"> 
+            <div>TRIVENTIS CONSULTING <span>LTD</span></div>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About Us</a></li>
+            
+            <li class="dropdown">
+                <a href="services.html" class="nav-link">
+                    Services <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="strategy.html">Strategy & Leadership</a></li>
+                    <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                    <li><a href="hr-solutions.html">HR Solutions</a></li>
+                    <li><a href="research-development.html">Research & Development</a></li>
+                    <li><a href="sales-outsourcing.html">Sales Outsourcing</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="trainings.html" class="nav-link">Trainings</a></li>
+            <li><a href="careers.html" class="nav-link active">Careers</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+
+            <div class="nav-right">
+                <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header" style="background-image: linear-gradient(rgba(13, 44, 86, 0.85), rgba(13, 44, 86, 0.85)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <h1 class="text-3d">Join Our Team</h1>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto; opacity: 0.9;">Build your career with a firm that values innovation, integrity, and impact.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 50px;">Why Join SETH Consulting?</h2>
+
+            <div class="culture-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div class="feature-card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: #cda434; margin-bottom: 20px;"><i class="fas fa-chart-line"></i></div>
+                    <h3>Growth & Development</h3>
+                    <p>We invest in your future with continuous learning opportunities and mentorship programs.</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: #cda434; margin-bottom: 20px;"><i class="fas fa-users"></i></div>
+                    <h3>Inclusive Culture</h3>
+                    <p>Work in a diverse environment where every voice is heard and ideas are valued.</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: #cda434; margin-bottom: 20px;"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Work-Life Balance</h3>
+                    <p>We believe that rest drives performance. Enjoy flexible working arrangements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 style="margin-bottom: 40px;">Current Openings</h2>
+            <div id="jobsContainer">
+                <div class="loading-spinner" id="jobsLoader" style="text-align:center; padding: 40px; color:#666;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i><br><br>
+                    Loading current opportunities...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">SETH <span>Consulting</span></div>
+                    <p>Delivering excellence in audit, tax, and advisory services. We help businesses navigate complexity and achieve sustainable growth.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                         <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Independence Avenue,<br>Ridge, Accra - Ghana</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+233123456789">+233 123 456 789</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@sethconsulting.com">info@sethconsulting.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2025 SETH Consulting Ghana. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/233XXXXXXXXX" target="_blank" class="float-btn whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <div class="float-btn scroll-top-btn" id="scrollTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="dTitle">Job Title</h3>
+                <button class="close-modal" onclick="closeModal('detailsModal')">&times;</button>
+            </div>
+            
+            <div class="job-meta-details" style="border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:20px;">
+                <span id="dLoc"></span> 
+                <span id="dType"></span> 
+                <span id="dSalary" style="color:#27ae60; font-weight:bold;"></span> 
+                <span id="dDeadline"></span>
+            </div>
+
+            <div class="detail-section">
+                <h4>Description</h4>
+                <p id="dDesc" style="color:#555; line-height:1.6;"></p>
+            </div>
+
+            <div class="detail-section" id="reqSection">
+                <h4>Requirements</h4>
+                <ul id="dReqs" class="requirements-list"></ul>
+            </div>
+
+            <button class="btn-apply-submit" id="openApplyBtn">Apply for this Job</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="appModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Apply: <span id="appJobTitle" style="color:#cda434">Role</span></h3>
+                <button class="close-modal" onclick="closeModal('appModal')">&times;</button>
+            </div>
+            
+            <form class="modal-form" id="applicationForm">
+                <label>Full Name</label>
+                <input type="text" id="appName" placeholder="Eg. John Doe" required>
+                
+                <label>Email Address</label>
+                <input type="email" id="appEmail" placeholder="Eg. john@email.com" required>
+
+                <label>Upload CV (PDF/Word)</label>
+                <input type="file" id="appCV" accept=".pdf,.doc,.docx" required>
+                
+                <label>Cover Note</label>
+                <textarea id="appNote" placeholder="Briefly introduce yourself..."></textarea>
+                
+                <button type="submit" class="btn-apply-submit" id="submitBtn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. UI Logic (Nav & Scroll) ---
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if(hamburger){
+            hamburger.addEventListener('click', () => { navMenu.classList.toggle('active'); });
+        }
+
+        // Scroll to Top Logic
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) { scrollBtn.classList.add('show'); } 
+            else { scrollBtn.classList.remove('show'); }
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Close Modal Helpers
+        window.closeModal = function(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('show');
+            setTimeout(() => m.style.display = 'none', 300);
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+        // CONFIGURATION
+        const firebaseConfig = {
+          apiKey: "AIzaSyCkjpjzpHUGSOi6D2vGrZtRmyBqmFYgqME",
+          authDomain: "seth-consulting-gh-8ee83.firebaseapp.com",
+          projectId: "seth-consulting-gh-8ee83",
+          storageBucket: "seth-consulting-gh-8ee83.firebasestorage.app",
+          messagingSenderId: "396369789678",
+          appId: "1:396369789678:web:e321326688db45ea0de9ff"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // Global store for job data
+        let jobsData = {}; 
+        let currentJob = {};
+
+        // --- 1. LOAD JOBS ---
+        async function loadJobs() {
+            const jobsContainer = document.getElementById('jobsContainer');
+            const loader = document.getElementById('jobsLoader');
+
+            try {
+                const querySnapshot = await getDocs(collection(db, "jobs"));
+
+                if (querySnapshot.empty) {
+                    loader.innerHTML = "No current openings."; return;
+                }
+                loader.style.display = 'none';
+
+                querySnapshot.forEach((doc) => {
+                    const job = doc.data();
+                    jobsData[doc.id] = { id: doc.id, ...job }; // Store in global object
+                    
+                    const deadline = job.deadline || "Open until filled";
+                    const deadlineColor = deadline === "Open until filled" ? "#666" : "#e74c3c";
+
+                    const jobHTML = `
+                    <div class="job-card">
+                        <div class="job-info">
+                            <h3 style="color: #0d2c56;">${job.title}</h3>
+                            <div class="job-meta" style="color:#666; margin-bottom:10px; display:flex; gap:15px; flex-wrap:wrap;">
+                                <span><i class="fas fa-map-marker-alt" style="color:#cda434"></i> ${job.location || 'Ghana'}</span>
+                                <span><i class="fas fa-clock" style="color:#cda434"></i> ${job.type || 'Full Time'}</span>
+                                <span style="color: ${deadlineColor}; font-weight:600;">
+                                    <i class="fas fa-hourglass-half" style="color:#cda434"></i> Due: ${deadline}
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="openDetails('${doc.id}')" class="btn">View Details</button>
+                    </div>
+                    `;
+                    jobsContainer.innerHTML += jobHTML;
+                });
+
+            } catch (error) {
+                console.error("Error loading jobs:", error);
+                loader.innerHTML = "Unable to load job listings at this time.";
+            }
+        }
+        
+        loadJobs();
+
+        // --- 2. OPEN DETAILS MODAL ---
+        window.openDetails = function(id) {
+            currentJob = jobsData[id];
+            if(!currentJob) return;
+
+            document.getElementById('dTitle').innerText = currentJob.title;
+            document.getElementById('dLoc').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${currentJob.location}`;
+            document.getElementById('dType').innerHTML = `<i class="fas fa-clock"></i> ${currentJob.type}`;
+            document.getElementById('dSalary').innerHTML = currentJob.salary ? `<i class="fas fa-money-bill-wave"></i> ${currentJob.salary}` : '';
+            document.getElementById('dDeadline').innerHTML = `<i class="fas fa-hourglass-half"></i> ${currentJob.deadline || 'Open'}`;
+            
+            document.getElementById('dDesc').innerText = currentJob.description;
+
+            // Handle Bullet Points for Requirements
+            const reqList = document.getElementById('dReqs');
+            reqList.innerHTML = "";
+            if(currentJob.requirements) {
+                const reqs = currentJob.requirements.split('\n');
+                reqs.forEach(r => {
+                    if(r.trim()) {
+                        const li = document.createElement('li');
+                        li.innerText = r.replace(/^- /, ''); // remove leading dash if typed
+                        reqList.appendChild(li);
+                    }
+                });
+                document.getElementById('reqSection').style.display = 'block';
+            } else {
+                document.getElementById('reqSection').style.display = 'none';
+            }
+
+            const modal = document.getElementById('detailsModal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 10);
+        };
+
+        // --- 3. SWITCH TO APPLY MODAL ---
+        document.getElementById('openApplyBtn').onclick = () => {
+            // Close details
+            const dModal = document.getElementById('detailsModal');
+            dModal.classList.remove('show');
+            setTimeout(() => dModal.style.display = 'none', 300);
+            
+            // Open Apply
+            document.getElementById('appJobTitle').innerText = currentJob.title;
+            const aModal = document.getElementById('appModal');
+            aModal.style.display = 'flex';
+            setTimeout(() => aModal.classList.add('show'), 10);
+        };
+
+        // --- 4. HANDLE SUBMISSION ---
+        document.getElementById('applicationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const fileInput = document.getElementById('appCV');
+            const file = fileInput.files[0];
+
+            if(!file) { alert("Please attach your CV."); return; }
+            if(file.size > 5 * 1024 * 1024) { alert("File is too large. Max 5MB."); return; }
+
+            btn.disabled = true; btn.innerText = "Uploading CV...";
+
+            try {
+                const safeName = document.getElementById('appName').value.replace(/[^a-zA-Z0-9]/g, "_");
+                const storageRef = ref(storage, `cvs/${currentJob.title}_${safeName}_${Date.now()}`);
+                
+                const snapshot = await uploadBytes(storageRef, file);
+                const downloadURL = await getDownloadURL(snapshot.ref);
+
+                btn.innerText = "Sending Application...";
+                await addDoc(collection(db, "applications"), {
+                    jobTitle: currentJob.title,
+                    jobId: currentJob.id,
+                    name: document.getElementById('appName').value,
+                    email: document.getElementById('appEmail').value,
+                    note: document.getElementById('appNote').value,
+                    cvUrl: downloadURL,
+                    timestamp: serverTimestamp()
+                });
+
+                alert("Application Sent Successfully! We will review your CV.");
+                
+                // Close Modal
+                const modal = document.getElementById('appModal');
+                modal.classList.remove('show');
+                setTimeout(() => modal.style.display = 'none', 300);
+                e.target.reset();
+
+            } catch (error) {
+                console.error(error);
+                alert("Error sending application: " + error.message);
+            }
+            btn.disabled = false; btn.innerText = "Submit Application";
+        });
+    </script>
+</body>
+</html>

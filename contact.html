@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SETH Consulting Ghana Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="MGA Logo" onerror="this.style.display='none'"> 
+            <div>TRIVENTIS CONSULTING <span>LTD</span></div>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html" class="nav-link">Services <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="strategy.html">Strategy & Leadership</a></li>
+                    <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                    <li><a href="hr-solutions.html">HR Solutions</a></li>
+                    <li><a href="research-development.html">Research & Development</a></li>
+                    <li><a href="sales-outsourcing.html">Sales Outsourcing</a></li>
+                </ul>
+            </li>
+            <li><a href="trainings.html" class="nav-link">Trainings</a></li>
+            <li><a href="careers.html" class="nav-link">Careers</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="search-icon" id="searchIcon"><i class="fas fa-search"></i></div>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+
+        <div class="search-box" id="searchBox">
+            <div class="container">
+                <input type="text" placeholder="Type here to search...">
+                <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="page-header" style="background-image: linear-gradient(rgba(13, 44, 86, 0.85), rgba(13, 44, 86, 0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+    <div class="container">
+        <h1 class="text-3d">Contact Us</h1>
+        <p>We'd love to hear from you. Let's start a conversation.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="contact-page-wrapper">
+        
+        <aside class="contact-sidebar">
+            <h3>Get In Touch</h3>
+            
+            <div class="info-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>Head Office</h4>
+                    <p>123 Independence Avenue,<br>Ridge, Accra - Ghana</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <h4>Phone</h4>
+                    <p><a href="tel:+233243784721">+233 24 378 4721</a><br>
+                    <a href="tel:+233302000000">+233 30 200 0000</a></p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:info@mgaconsulting.com">info@mgaconsulting.com</a></p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h4>Business Hours</h4>
+                    <p>Mon - Fri: 8:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h4>Connect With Us</h4>
+                <div class="social-links" style="margin-top: 15px;">
+                    <a href="#" style="color:white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" style="color:white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color:white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="contact-main-content">
+            <h2>Send us a Message</h2>
+            <p>Whether you have a question about our services, pricing, or need expert consultation, our team is ready to answer all your questions.</p>
+            
+            <div id="formAlert" class="alert-box"></div>
+
+            <form id="contactForm">
+                <div class="form-grid-row">
+                    <div class="contact-form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="contact-form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-row">
+                    <div class="contact-form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+233 ...">
+                    </div>
+                    <div class="contact-form-group">
+                        <label>Service of Interest</label>
+                        <select id="service">
+                            <option value="">-- Please Select --</option>
+                            <option value="Strategy">Strategy & Leadership</option>
+                            <option value="HR">HR Solutions</option>
+                            <option value="Training">Capacity Building</option>
+                            <option value="Research">Research & Development</option>
+                            <option value="Other">Other Inquiry</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="contact-form-group">
+                    <label>Subject</label>
+                    <input type="text" id="subject" placeholder="How can we help?">
+                </div>
+
+                <div class="contact-form-group">
+                    <label>Message *</label>
+                    <textarea id="message" rows="6" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn" style="padding: 15px 40px;">Send Message</button>
+            </form>
+        </main>
+
+    </div>
+</div>
+
+<section>
+    <iframe class="full-width-map" 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.975454154943!2d-0.1983!3d5.576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9084b2b7a773%3A0xbed14ed8650e2dd3!2sAccra%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1650000000000!5m2!1sen!2sgh" 
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</section>
+
+<footer id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-logo">SETH Consulting</h3>
+                <p>Delivering excellence in HR, Management, and Strategic Training across Ghana and beyond.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="trainings.html">Trainings</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <span>Accra, Ghana</span></li>
+                    <li><i class="fas fa-phone-alt"></i> <a href="tel:+233000000000">+233 (0) 00 000 0000</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@mgaconsulting.com">info@mgaconsulting.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 SETH Consulting Ghana. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/233243784721" target="_blank" class="float-btn whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+</a>
+<a href="#" class="float-btn scroll-top-btn" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkjpjzpHUGSOi6D2vGrZtRmyBqmFYgqME",
+      authDomain: "seth-consulting-gh-8ee83.firebaseapp.com",
+      projectId: "seth-consulting-gh-8ee83",
+      storageBucket: "seth-consulting-gh-8ee83.firebasestorage.app",
+      messagingSenderId: "396369789678",
+      appId: "1:396369789678:web:e321326688db45ea0de9ff"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Handle Form Submission
+    const form = document.getElementById('contactForm');
+    const alertBox = document.getElementById('formAlert');
+    const submitBtn = document.getElementById('submitBtn');
+
+    if(form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            alertBox.style.display = 'none';
+
+            // Gather Data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                timestamp: serverTimestamp()
+            };
+
+            try {
+                await addDoc(collection(db, "messages"), formData);
+
+                alertBox.className = "alert-box alert-success";
+                alertBox.textContent = "Thank you! Your message has been sent successfully. We will contact you shortly.";
+                alertBox.style.display = 'block';
+                form.reset();
+
+            } catch (error) {
+                console.error("Error sending message: ", error);
+                alertBox.className = "alert-box alert-error";
+                alertBox.textContent = "Oops! Something went wrong. Please try again later or call us directly.";
+                alertBox.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacity Building - SETH Consulting Ghana Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- Internal Styles for Service Detail Pages --- */
+        
+        /* 1. Page Header (Hero) */
+        .page-header {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px; /* Offset for fixed navbar */
+        }
+        .page-header::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 44, 86, 0.85); /* Blue overlay */
+        }
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .page-header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* 2. Layout Grid (Content + Sidebar) */
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Content takes 2/3, Sidebar 1/3 */
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        /* 3. Main Content Styling */
+        .service-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .service-content h2 { margin-bottom: 20px; color: var(--primary-color); }
+        .service-content h3 { margin-top: 30px; margin-bottom: 15px; color: var(--secondary-color); }
+        .service-content p { margin-bottom: 15px; line-height: 1.8; color: #555; }
+        .service-content ul { list-style: none; margin-bottom: 20px; }
+        .service-content ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+        .service-content ul li::before {
+            content: '\f00c'; /* FontAwesome Checkmark */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute; left: 0; top: 0;
+            color: var(--secondary-color);
+        }
+
+        /* 4. Sidebar Styling */
+        .sidebar-box {
+            background: #f4f6f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .sidebar-box h3 {
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .sidebar-menu li {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .sidebar-menu li:last-child { border-bottom: none; }
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 0;
+            color: #333;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            color: var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        /* Responsive Breakpoint */
+        @media(max-width: 900px) {
+            .detail-layout { grid-template-columns: 1fr; }
+            .page-header { height: 300px; }
+            .page-header h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="MGA Logo" onerror="this.style.display='none'"> 
+            <div>TRIVENTIS CONSULTING <span>LTD</span></div>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            
+            <li class="dropdown">
+                <a href="services.html" class="nav-link active"> 
+                    Services <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="strategy.html">Strategy & Leadership</a></li>
+                    <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                    <li><a href="hr-solutions.html">HR Solutions</a></li>
+                    <li><a href="research-development.html">Research & Development</a></li>
+                </ul>
+            </li>
+            <li><a href="index.html#trainings" class="nav-link">Trainings</a></li>
+            <li><a href="careers.html" class="nav-link">Careers</a></li>
+            <li><a href="index.html#about" class="nav-link">About</a></li>
+            <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="search-icon" id="searchIcon"><i class="fas fa-search"></i></div>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+
+        <div class="search-box" id="searchBox">
+            <div class="container">
+                <input type="text" placeholder="Type here to search...">
+                <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="page-header" style="background-image: url('https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+    <div class="page-header-content">
+        <h1>Capacity Building</h1>
+        <p>Enhancing skills and performance for long-term organizational success.</p>
+    </div>
+</section>
+
+<div class="container detail-layout">
+    
+    <div class="service-content">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Corporate Training Workshop">
+        
+        <h2>Investing in Your Greatest Asset</h2>
+        <p>An organization can only grow as fast as its people learn. At MGA Consulting, we believe that continuous improvement is the key to maintaining a competitive edge. Our capacity building programs are designed not just to transfer knowledge, but to change behaviors and improve day-to-day performance.</p>
+        
+        <p>We move beyond generic PowerPoint presentations. Our facilitators use experiential learning techniques, case studies relevant to the Ghanaian context, and interactive workshops to ensure that skills learned are skills applied.</p>
+
+        <h3>Our Training Focus Areas</h3>
+        <p>We offer both open-house workshops and bespoke in-house training programs covering:</p>
+        
+        <ul>
+            <li><strong>Leadership & Management:</strong> Preparing new managers for responsibility and sharpening the skills of seasoned executives.</li>
+            <li><strong>Customer Service Excellence:</strong> transforming your frontline staff into brand ambassadors who retain customers.</li>
+            <li><strong>Soft Skills Development:</strong> Enhancing communication, emotional intelligence, and team collaboration.</li>
+            <li><strong>Technical Training:</strong> Specialized courses in project management, HR compliance, and operational efficiency.</li>
+        </ul>
+
+        <h3>A Tailored Approach</h3>
+        <p>We understand that every team has a unique dynamic. Before any training engagement, we conduct a Training Needs Assessment (TNA) to identify specific gaps. This allows us to customize our curriculum to address your precise pain points, ensuring you get a measurable Return on Investment (ROI) for your training budget.</p>
+    </div>
+
+    <aside class="sidebar">
+        
+        <div class="sidebar-box">
+            <h3>All Services</h3>
+            <ul class="sidebar-menu">
+                <li><a href="strategy.html">Strategy & Leadership</a></li>
+                <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                <li><a href="research-development.html">Research & Development</a></li>
+                <li><a href="capacity-building.html" class="active">Capacity Building</a></li>
+                <li><a href="hr-solutions.html">HR Solutions</a></li>
+                <li><a href="sales-outsourcing.html">Sales Outsourcing</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-box" style="background-color: var(--primary-color); color: white; text-align: center;">
+            <h3 style="color: white; border-color: rgba(255,255,255,0.2);">Request Training</h3>
+            <p style="color: #ddd; margin-bottom: 20px;">Contact us to schedule a custom workshop for your team.</p>
+            <a href="index.html#contact" class="btn" style="background: white; color: var(--primary-color); width: 100%;">Contact Us</a>
+        </div>
+
+        <div class="sidebar-box">
+            <h3>Downloads</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#"><i class="fas fa-file-pdf" style="margin-right:10px; color:red;"></i> Training Calendar</a></li>
+                <li><a href="#"><i class="fas fa-file-pdf" style="margin-right:10px; color:red;"></i> Course Catalog</a></li>
+            </ul>
+        </div>
+
+    </aside>
+
+</div>
+
+<footer id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-logo">MGA Consulting</h3>
+                <p>Delivering excellence in HR, Management, and Strategic Training across Ghana and beyond.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="index.html#trainings">Trainings</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <span>Accra, Ghana</span></li>
+                    <li><i class="fas fa-phone-alt"></i> <a href="tel:+233000000000">+233 (0) 00 000 0000</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@mgaconsulting.com">info@mgaconsulting.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SETH Consulting Ghana. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/233243784721" target="_blank" class="float-btn whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<a href="#" class="float-btn scroll-top-btn" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<script>
+    // --- SEARCH BAR ---
+    const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const closeSearch = document.getElementById('closeSearch');
+
+    searchIcon.addEventListener('click', () => {
+        searchBox.classList.toggle('active');
+        if (searchBox.classList.contains('active')) {
+            setTimeout(() => { searchBox.querySelector('input').focus(); }, 100); 
+        }
+    });
+    closeSearch.addEventListener('click', () => {
+        searchBox.classList.remove('active');
+    });
+
+    // --- HAMBURGER MENU ---
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        searchBox.classList.remove('active'); 
+    });
+
+    // --- SCROLL TO TOP ---
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            scrollTopBtn.classList.add('show');
+        } else {
+            scrollTopBtn.classList.remove('show');
+        }
+    });
+    scrollTopBtn.addEventListener('click', (e) => {
+        e.preventDefault(); 
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>

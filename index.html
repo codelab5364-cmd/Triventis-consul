@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - SETH Consulting Ghana Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Add hover effect to clickable service cards */
+        .service-card-link { text-decoration: none; color: inherit; display: block; transition: transform 0.3s; }
+        .service-card-link:hover { transform: translateY(-5px); }
+        
+        /* Loading State style */
+        .loading-text { color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="SETH Consulting Logo" onerror="this.style.display='none'"> 
+            <div>TRIVENTIS CONSULTING <span>LTD</span></div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html" class="nav-link">Services <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="strategy.html">Strategy & Leadership</a></li>
+                    <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                    <li><a href="hr-solutions.html">HR Solutions</a></li>
+                    <li><a href="research-development.html">Research & Development</a></li>
+                    <li><a href="sales-outsourcing.html">Sales Outsourcing</a></li>
+                </ul>
+            </li>
+            <li><a href="trainings.html" class="nav-link">Trainings</a></li>
+            <li><a href="careers.html" class="nav-link">Careers</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="search-icon" id="searchIcon"><i class="fas fa-search"></i></div>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+        <div class="search-box" id="searchBox">
+            <div class="container">
+                <input type="text" placeholder="Type here to search...">
+                <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-slider">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="content-slide active">
+            <h1>Strategic Leadership Solutions</h1>
+            <p>We deliver tailored leadership and strategy solutions that empower organizations to achieve growth and transformation.</p>
+            <div class="btn-box">
+                <a href="strategy.html" class="btn">Explore Strategy</a>
+                <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+        <div class="content-slide">
+            <h1>Capacity Building & Training</h1>
+            <p>Practical and targeted training programmes that build skills, enhance performance, and drive long-term success.</p>
+            <div class="btn-box">
+                <a href="trainings.html" class="btn">View Trainings</a>
+                <a href="contact.html" class="btn btn-outline">Register Now</a>
+            </div>
+        </div>
+        <div class="content-slide">
+            <h1>Expert HR Solutions</h1>
+            <p>End-to-end, real-time recruitment solutions for top, middle, and lower-level staff to build your dream team.</p>
+            <div class="btn-box">
+                <a href="hr-solutions.html" class="btn">Find Talent</a>
+                <a href="careers.html" class="btn btn-outline">Submit CV</a>
+            </div>
+        </div>
+        <div class="content-slide">
+            <h1>Research & Development</h1>
+            <p>We provide research-driven reviews and develop data-backed strategies that strengthen organizational direction.</p>
+            <div class="btn-box">
+                <a href="research-development.html" class="btn">See Research</a>
+                <a href="contact.html" class="btn btn-outline">Consult Us</a>
+            </div>
+        </div>
+        <div class="content-slide">
+            <h1>Build Your Career With Us</h1>
+            <p>We are a growing team of dynamic and innovative individuals. Join us on this journey to partner and grow businesses.</p>
+            <div class="btn-box">
+                <a href="careers.html" class="btn">View Openings</a>
+                <a href="about.html" class="btn btn-outline">Life at SETH</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Build Your Business The Right Way.</h3>
+                <p>At SETH Consulting, you are assured of combined strategic thinking at work with precise hands-on experience of processes, assets and people.</p>
+            </div>
+            <div class="feature-card">
+                <h3>We Bring Quality Services</h3>
+                <p>Our experts are industry-trained with years of professional experience that bring tangible value to the table.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Offers Quick Support</h3>
+                <p>We are in the business of solutions and we don't believe in one-size-fits-all. We are committed to meeting you where you are.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section-padding" style="text-align:center;">
+    <div class="container">
+        <div class="section-subtitle">
+            <h3 style="color:var(--primary-color);" id="homeMission">We have always strived to bring a different perspective in the field of consulting to our partners</h3>
+            <br>
+            <div id="homeVision">
+                <p>With extensive senior management experience, we excel in building connections across government, private sector, and international platforms.</p>
+                <p>We offer reliable, inclusive solutions for positive organisational change. Our goal is to provide holistic solutions that are relevant to our client's needs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section-padding" style="background-color: var(--light-bg);">
+    <div class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <a href="strategy.html" class="service-card service-card-link">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Strategy"></div>
+                <div class="service-content"><h3>Strategy & Leadership</h3><p>SETH delivers tailored leadership and strategy solutions that empower organizations to achieve growth.</p></div>
+            </a>
+            <a href="entrepreneurial-support.html" class="service-card service-card-link">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Entrepreneurial"></div>
+                <div class="service-content"><h3>Entrepreneurial Support</h3><p>Specialized support development services designed to help businesses of all sizes reach potential.</p></div>
+            </a>
+            <a href="research-development.html" class="service-card service-card-link">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Research"></div>
+                <div class="service-content"><h3>Research & Development</h3><p>Research-driven reviews and data-backed strategies that strengthen organizational direction.</p></div>
+            </a>
+            <a href="trainings.html" class="service-card service-card-link">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Capacity"></div>
+                <div class="service-content"><h3>Capacity Building</h3><p>Practical and targeted training programmes that build skills and enhance performance.</p></div>
+            </a>
+            <a href="hr-solutions.html" class="service-card service-card-link">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="HR"></div>
+                <div class="service-content"><h3>HR Solutions</h3><p>End-to-end, real-time recruitment solutions for top, middle and lower level staff.</p></div>
+            </a>
+            <a href="sales-outsourcing.html" class="service-card service-card-link">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sales"></div>
+                <div class="service-content"><h3>Sales Outsourcing</h3><p>Enhance operations and cut costs by advising on outsourcing strategies and collaborations.</p></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="trainings" class="section-padding" style="background-color: var(--white);">
+    <div class="container">
+        <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+            <h2>Training Programs</h2>
+            <p class="section-subtitle">Empowering your team with world-class skills and strategies.</p>
+        </div>
+        <div class="training-notification-grid">
+            <div class="notification-card">
+                <div class="icon-circle"><i class="fas fa-calendar-check"></i></div>
+                <h3>Upcoming Workshops</h3>
+                <p>We have an exciting lineup of workshops in Strategy, Leadership, and HR Compliance coming up this quarter.</p>
+                <div class="action-area"><a href="trainings.html" class="btn">View Calendar</a></div>
+            </div>
+            <div class="notification-card">
+                <div class="icon-circle"><i class="fas fa-briefcase"></i></div>
+                <h3>Corporate Solutions</h3>
+                <p>Looking for something tailored? We offer bespoke in-house training designed specifically for your organizational needs.</p>
+                <div class="action-area"><a href="contact.html" class="btn btn-outline" style="color:var(--primary-color); border-color: var(--primary-color);">Request Proposal</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+            <div>
+                <h2 id="ceoTitle">The CEO's Message</h2>
+                
+                <div id="ceoBody">
+                    <p class="loading-text">Loading message from CEO...</p>
+                </div>
+            </div>
+            <div>
+                <img src="images/ceo.jpg" alt="CEO of SETH Consulting" style="width:100%; border-radius: 10px; border-bottom: 5px solid var(--secondary-color);" onerror="this.src='https://via.placeholder.com/500x400?text=CEO+Image+Here'"> 
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section-padding" style="background-color: var(--light-bg);">
+    <div class="container contact-grid">
+        <div class="faq-box">
+            <h3>Frequently Asked Questions</h3><br>
+            <details class="faq-item"><summary>What is the relationship between sales and marketing?</summary><p>Sales and marketing are closely intertwined functions within a business...</p></details>
+            <details class="faq-item"><summary>What services does your consultancy firm offer?</summary><p>We offer Research & Development, HR Solutions, Capacity Building...</p></details>
+            <details class="faq-item"><summary>Where is your office located?</summary><p>We operate in key business hubs across Ghana...</p></details>
+        </div>
+        <div class="contact-form-box">
+            <h3>Send Us Your Inquiries</h3>
+            <p style="margin-bottom: 20px;">Our dedicated team is committed to providing prompt responses.</p>
+            <form>
+                <input type="text" placeholder="Full Name" class="form-control" required>
+                <input type="email" placeholder="Email Address" class="form-control" required>
+                <select class="form-control">
+                    <option>-- Please choose a Service --</option>
+                    <option>Strategy & Leadership</option>
+                    <option>HR Solutions</option>
+                    <option>Capacity Building</option>
+                    <option>Entrepreneurial Support</option>
+                    <option>Research & Development</option>
+                </select>
+                <textarea placeholder="Your Message" rows="4" class="form-control" required></textarea>
+                <button class="btn" style="width:100%;">Submit Inquiry</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="stats-strip">
+    <div class="container">
+        <h2 style="color: white;">Proud of impactful collaborations</h2>
+        <div class="stats-grid">
+            <div class="stat-item"><h3>XX+</h3><p>Trained Participants</p></div>
+            <div class="stat-item"><h3>XX+</h3><p>Projects</p></div>
+            <div class="stat-item"><h3>XX+</h3><p>Partners</p></div>
+            <div class="stat-item"><h3>XX+</h3><p>Recruitments</p></div>
+        </div>
+    </div>
+</div>
+
+<footer id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-logo">TRIVENTIS Conslting LTD</h3>
+                <p>Delivering excellence in HR, Management, and Strategic Training across Ghana and beyond.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="trainings.html">Trainings</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <span>Accra, Ghana</span></li>
+                    <li><i class="fas fa-phone-alt"></i> <a href="tel:+233000000000">+233 (0) XX XXX XXXX</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@sethconsulting.com">info@sethconsulting.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 TRIVENTIS Conslting LTD. All Rights Reserved.</p></div>
+    </div>
+</footer>
+
+<a href="https://wa.me/233XXXXXXXXX" target="_blank" class="float-btn whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+<a href="#" class="float-btn scroll-top-btn" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></a>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCkjpjzpHUGSOi6D2vGrZtRmyBqmFYgqME",
+        authDomain: "seth-consulting-gh-8ee83.firebaseapp.com",
+        projectId: "seth-consulting-gh-8ee83",
+        storageBucket: "seth-consulting-gh-8ee83.firebasestorage.app",
+        messagingSenderId: "396369789678",
+        appId: "1:396369789678:web:e321326688db45ea0de9ff"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Function to load content from Dashboard data
+    async function loadHomePageContent() {
+        try {
+            // We read from the 'site_content' collection, document 'about_page'
+            // (Same document you edit in the dashboard)
+            const docRef = doc(db, "site_content", "about_page");
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+
+                // 1. UPDATE MISSION SECTION (The blue text)
+                if(data.mission) {
+                    document.getElementById('homeMission').innerText = data.mission;
+                }
+                
+                // 2. UPDATE VISION SECTION (The paragraph below blue text)
+                if(data.vision) {
+                    document.getElementById('homeVision').innerHTML = `<p>${data.vision}</p>`;
+                }
+
+                // 3. UPDATE CEO/STORY SECTION
+                if(data.story_title) {
+                    document.getElementById('ceoTitle').innerText = data.story_title;
+                }
+                if(data.story_content) {
+                    // Convert new lines from dashboard into HTML paragraphs
+                    // This handles the "Enter" key presses from the admin panel
+                    const formattedContent = data.story_content
+                        .split('\n')
+                        .map(para => para.trim() ? `<p>${para}</p><br>` : '')
+                        .join('');
+                    
+                    document.getElementById('ceoBody').innerHTML = formattedContent;
+                }
+            }
+        } catch (error) {
+            console.error("Error loading content:", error);
+        }
+    }
+
+    // Run the function when page loads
+    window.onload = loadHomePageContent;
+
+</script>
+
+<script>
+    // --- SEARCH, MENU, SLIDER LOGIC (Kept same as before) ---
+    const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const closeSearch = document.getElementById('closeSearch');
+    searchIcon.addEventListener('click', () => {
+        searchBox.classList.toggle('active');
+        if (searchBox.classList.contains('active')) { setTimeout(() => { searchBox.querySelector('input').focus(); }, 100); }
+    });
+    closeSearch.addEventListener('click', () => { searchBox.classList.remove('active'); });
+
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => { navMenu.classList.toggle('active'); searchBox.classList.remove('active'); });
+
+    const bgSlides = document.querySelectorAll('.slide');        
+    const contentSlides = document.querySelectorAll('.content-slide'); 
+    let currentSlide = 0;
+    const slideInterval = 5000; 
+
+    function nextSlide() {
+        bgSlides[currentSlide].classList.remove('active');
+        contentSlides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % bgSlides.length;
+        bgSlides[currentSlide].classList.add('active');
+        contentSlides[currentSlide].classList.add('active');
+    }
+    setInterval(nextSlide, slideInterval);
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) { scrollTopBtn.classList.add('show'); } else { scrollTopBtn.classList.remove('show'); }
+    });
+    scrollTopBtn.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+</script>
+</body>
+</html>

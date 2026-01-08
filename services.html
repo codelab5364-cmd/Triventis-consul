@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - SETH Consulting Ghana Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- Internal Styles for Header & Process --- */
+        .page-header {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px; /* Accounts for fixed navbar */
+        }
+        .page-header::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(13, 44, 86, 0.85), rgba(13, 44, 86, 0.7)); /* Brand color overlay */
+        }
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Process Section */
+        .process-step {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fff;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        .process-step:hover {
+            transform: translateY(-5px);
+        }
+        .process-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="MGA Logo" onerror="this.style.display='none'"> 
+            <div>TRIVENTIS CONSULTING <span>LTD</span></div>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            
+            <li class="dropdown">
+                <a href="services.html" class="nav-link active">Services <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="strategy.html">Strategy & Leadership</a></li>
+                    <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                    <li><a href="hr-solutions.html">HR Solutions</a></li>
+                    <li><a href="research-development.html">Research & Development</a></li>
+                    <li><a href="sales-outsourcing.html">Sales Outsourcing</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="trainings.html" class="nav-link">Trainings</a></li>
+            <li><a href="careers.html" class="nav-link">Careers</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="search-icon" id="searchIcon"><i class="fas fa-search"></i></div>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+
+        <div class="search-box" id="searchBox">
+            <div class="container">
+                <input type="text" placeholder="Type here to search...">
+                <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="page-header" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+    <div class="page-header-content">
+        <h1>Our Expertise</h1>
+        <p>Comprehensive consulting solutions tailored to drive your organization forward.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="section-subtitle" style="text-align: center; margin-bottom: 50px;">
+            <h2>What We Offer</h2>
+            <p>Click on any service below to explore how we can help you.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <a href="strategy.html" class="service-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Strategy and Leadership">
+                </div>
+                <div class="service-content">
+                    <h3>Strategy & Leadership</h3>
+                    <p>MGA delivers tailored leadership and strategy solutions that empower organizations to achieve growth and transformation.</p>
+                </div>
+            </a>
+
+            <a href="entrepreneurial-support.html" class="service-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Entrepreneurial Support">
+                </div>
+                <div class="service-content">
+                    <h3>Entrepreneurial Support</h3>
+                    <p>MGA provides specialized support development services designed to help businesses of all sizes and industries reach their full potential.</p>
+                </div>
+            </a>
+
+            <a href="research-development.html" class="service-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Research and Development">
+                </div>
+                <div class="service-content">
+                    <h3>Research & Development</h3>
+                    <p>MGA provides research-driven reviews and develops data-backed strategies that strengthen organizational direction and impact.</p>
+                </div>
+            </a>
+
+            <a href="trainings.html" class="service-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Capacity Building">
+                </div>
+                <div class="service-content">
+                    <h3>Capacity Building</h3>
+                    <p>MGA offers practical and targeted training programmes that build skills, enhance performance, and drive long-term success.</p>
+                </div>
+            </a>
+
+            <a href="hr-solutions.html" class="service-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1629904853716-6c0c201d4a0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="HR Solutions">
+                </div>
+                <div class="service-content">
+                    <h3>HR Solutions</h3>
+                    <p>MGA HR Solutions provides end-to-end, real-time recruitment solutions for top, middle and lower level staff for businesses.</p>
+                </div>
+            </a>
+
+            <a href="sales-outsourcing.html" class="service-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sales Outsourcing">
+                </div>
+                <div class="service-content">
+                    <h3>Sales Outsourcing</h3>
+                    <p>We help companies enhance operations and cut costs by advising on outsourcing strategies and collaborating with external vendors.</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" style="background-color: var(--light-bg);">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 40px;">How We Work</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;">
+            
+            <div class="process-step">
+                <div class="process-icon"><i class="fas fa-search"></i></div>
+                <h3>1. Discovery</h3>
+                <p>We start by listening. We analyze your current situation, challenges, and goals.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="process-icon"><i class="fas fa-chess"></i></div>
+                <h3>2. Strategy</h3>
+                <p>We develop a customized roadmap tailored to your specific organizational needs.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="process-icon"><i class="fas fa-cogs"></i></div>
+                <h3>3. Execution</h3>
+                <p>Our experts work alongside your team to implement solutions effectively.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="process-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>4. Evaluation</h3>
+                <p>We measure results and refine strategies to ensure sustainable growth.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" style="text-align: center; background: var(--primary-color); color: white;">
+    <div class="container">
+        <h2>Ready to transform your business?</h2>
+        <p style="margin: 20px 0;">Contact us today to schedule a consultation with our experts.</p>
+        <a href="contact.html" class="btn" style="background: white; color: var(--primary-color);">Get in Touch</a>
+    </div>
+</section>
+
+<footer id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-logo">SETH Consulting</h3>
+                <p>Delivering excellence in HR, Management, and Strategic Training across Ghana and beyond.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="trainings.html">Trainings</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <span>Accra, Ghana</span></li>
+                    <li><i class="fas fa-phone-alt"></i> <a href="tel:+233000000000">+233 (0) 00 000 0000</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@mgaconsulting.com">info@mgaconsulting.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SETH Consulting Ghana. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/233243784721" target="_blank" class="float-btn whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<a href="#" class="float-btn scroll-top-btn" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+<script>
+    // --- SEARCH BAR ---
+    const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const closeSearch = document.getElementById('closeSearch');
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    if(searchIcon) {
+        searchIcon.addEventListener('click', () => {
+            searchBox.classList.toggle('active');
+            if (searchBox.classList.contains('active')) {
+                setTimeout(() => { searchBox.querySelector('input').focus(); }, 100); 
+            }
+        });
+    }
+    
+    if(closeSearch) {
+        closeSearch.addEventListener('click', () => {
+            searchBox.classList.remove('active');
+        });
+    }
+
+    // --- HAMBURGER MENU ---
+    if(hamburger) {
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if(searchBox) searchBox.classList.remove('active'); 
+        });
+    }
+
+    // --- SCROLL TO TOP ---
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    
+    if(scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        scrollTopBtn.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+</script>
+
+</body>
+</html>

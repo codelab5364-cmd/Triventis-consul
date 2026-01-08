@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SETH Consulting</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #f0f2f5; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        
+        /* Sidebar */
+        .sidebar { width: 260px; background: #1e293b; color: white; position: fixed; height: 100vh; padding-top: 20px; z-index: 10; display: flex; flex-direction: column; }
+        .sidebar h3 { text-align: center; margin-bottom: 30px; color: #f8fafc; font-size: 1.4rem; letter-spacing: 1px; }
+        .sidebar-menu { flex-grow: 1; }
+        .sidebar-item { display: flex; align-items: center; padding: 16px 25px; color: #94a3b8; text-decoration: none; transition: 0.3s; cursor: pointer; border-left: 4px solid transparent; font-size: 0.95rem; }
+        .sidebar-item i { width: 25px; }
+        .sidebar-item:hover, .sidebar-item.active { background: rgba(255,255,255,0.05); color: #fff; border-left: 4px solid #cda434; }
+        
+        .sidebar-footer { padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .btn-logout { width: 100%; background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 10px; border-radius: 6px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-logout:hover { background: #ef4444; color: white; }
+
+        /* Main Content */
+        .main-content { margin-left: 260px; padding: 40px; }
+        .dashboard-section { display: none; animation: fadeIn 0.3s ease; }
+        .dashboard-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Cards & Tables */
+        .table-container, .content-card { background: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; padding: 25px; margin-bottom: 25px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background-color: #f8fafc; color: #475569; padding: 16px; text-align: left; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 16px; border-bottom: 1px solid #f1f5f9; color: #334155; vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #f8fafc; }
+        
+        /* Badges & Status */
+        .status-select { padding: 6px 10px; border-radius: 20px; border: 1px solid #cbd5e1; background: white; font-size: 0.85rem; cursor: pointer; outline: none; }
+        .status-select.pending { color: #d97706; border-color: #fcd34d; background: #fffbeb; }
+        .status-select.reviewed { color: #2563eb; border-color: #bfdbfe; background: #eff6ff; }
+        .status-select.interview { color: #7c3aed; border-color: #ddd6fe; background: #f5f3ff; }
+        .status-select.rejected { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+        /* Buttons */
+        .btn-primary { background: #1e293b; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .btn-primary:hover { background: #0f172a; transform: translateY(-1px); }
+        .btn-save { background: #10b981; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; width: 100%; font-weight: 600; }
+        .btn-save:hover { background: #059669; }
+        
+        /* Action Buttons */
+        .action-btn { border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; margin-right: 5px; }
+        .btn-delete { background: #fee2e2; color: #dc2626; }
+        .btn-delete:hover { background: #dc2626; color: white; }
+        .btn-edit { background: #ffedd5; color: #ea580c; }
+        .btn-edit:hover { background: #ea580c; color: white; }
+        .btn-reply { background: #e0f2fe; color: #0284c7; text-decoration: none; width: auto; padding: 0 12px; height: 32px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 0.85rem; font-weight: 500; }
+        .btn-reply:hover { background: #0284c7; color: white; }
+
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #334155; font-size: 0.9rem; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-family: inherit; transition: 0.2s; background: #f8fafc; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #cda434; background: white; outline: none; box-shadow: 0 0 0 3px rgba(205,164,52,0.1); }
+        .section-title { border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 25px; color: #1e293b; font-size: 1.25rem; }
+        
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(2px); }
+        .modal-overlay.show { display: flex; }
+        .modal-box { background: white; width: 600px; max-width: 90%; padding: 30px; border-radius: 12px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .close-modal { position: absolute; top: 20px; right: 25px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }
+        .close-modal:hover { color: #475569; }
+
+        /* Loader */
+        .loader { border: 3px solid #f3f3f3; border-top: 3px solid #cda434; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>TRIVENTIS Admin</h3>
+        <div class="sidebar-menu">
+            <div class="sidebar-item active" onclick="switchTab('messages')"><i class="fas fa-envelope"></i> &nbsp; Messages</div>
+            <div class="sidebar-item" onclick="switchTab('jobs')"><i class="fas fa-briefcase"></i> &nbsp; Manage Jobs</div>
+            <div class="sidebar-item" onclick="switchTab('trainings')"><i class="fas fa-chalkboard-teacher"></i> &nbsp; Trainings</div>
+            <div class="sidebar-item" onclick="switchTab('applications')"><i class="fas fa-users"></i> &nbsp; Applications</div>
+            <div class="sidebar-item" onclick="switchTab('content')"><i class="fas fa-edit"></i> &nbsp; Site Content</div>
+            <a href="../index.html" target="_blank" class="sidebar-item"><i class="fas fa-external-link-alt"></i> &nbsp; Live Website</a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2 id="pageTitle" style="margin-bottom:30px; color:#1e293b;">Contact Messages</h2>
+
+        <div id="messagesSection" class="dashboard-section active">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>Name</th><th>Subject</th><th>Email</th><th>Message</th><th style="width: 150px;">Actions</th></tr>
+                    </thead>
+                    <tbody id="messagesTableBody"></tbody>
+                </table>
+                <div id="msgLoading"><div class="loader"></div></div>
+            </div>
+        </div>
+
+        <div id="jobsSection" class="dashboard-section">
+            <div style="text-align: right; margin-bottom: 20px;">
+                <button class="btn-primary" onclick="openJobModal()"><i class="fas fa-plus"></i> Post New Job</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Job Title</th><th>Location</th><th>Type</th><th>Deadline</th><th style="width:120px;">Action</th></tr></thead>
+                    <tbody id="jobsTableBody"></tbody>
+                </table>
+                <div id="jobsLoading"><div class="loader"></div></div>
+            </div>
+        </div>
+
+        <div id="trainingsSection" class="dashboard-section">
+            <div style="text-align: right; margin-bottom: 20px;">
+                <button class="btn-primary" onclick="openTrainingModal()"><i class="fas fa-plus"></i> Add Training</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Title</th><th>Date</th><th>Category</th><th>Location</th><th style="width:120px;">Action</th></tr></thead>
+                    <tbody id="trainingsTableBody"></tbody>
+                </table>
+                <div id="trainingsLoading"><div class="loader"></div></div>
+            </div>
+        </div>
+
+        <div id="applicationsSection" class="dashboard-section">
+            <div class="table-container">
+                <div style="margin-bottom: 15px; color: #64748b; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Change the status dropdown to track candidate progress.
+                </div>
+                <table>
+                    <thead><tr><th>Date</th><th>Role</th><th>Applicant</th><th>CV</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="appTableBody"></tbody>
+                </table>
+                <div id="appLoading"><div class="loader"></div></div>
+            </div>
+        </div>
+
+        <div id="contentSection" class="dashboard-section">
+            <form id="contentForm">
+                <div class="content-card">
+                    <h3 class="section-title">Our Story</h3>
+                    <div class="form-group"><label>Headline</label><input type="text" id="cStoryTitle"></div>
+                    <div class="form-group"><label>Story Content</label><textarea id="cStoryBody" style="height: 150px;"></textarea></div>
+                </div>
+                <div class="content-card">
+                    <h3 class="section-title">Mission & Vision</h3>
+                    <div class="form-group"><label>Mission Statement</label><textarea id="cMission" style="height: 80px;"></textarea></div>
+                    <div class="form-group"><label>Vision Statement</label><textarea id="cVision" style="height: 80px;"></textarea></div>
+                </div>
+                <div class="content-card">
+                    <h3 class="section-title">Core Values</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group"><label>Integrity Description</label><textarea id="cValIntegrity"></textarea></div>
+                        <div class="form-group"><label>Innovation Description</label><textarea id="cValInnovation"></textarea></div>
+                        <div class="form-group"><label>Collaboration Description</label><textarea id="cValCollaboration"></textarea></div>
+                        <div class="form-group"><label>Excellence Description</label><textarea id="cValExcellence"></textarea></div>
+                    </div>
+                </div>
+                <div style="text-align: right; padding-bottom: 50px;">
+                    <button type="submit" class="btn-save" id="saveContentBtn">Save All Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="jobModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('jobModal')">&times;</button>
+            <h3 id="jobModalTitle" style="margin-top:0; color: #1e293b;">Post New Job</h3>
+            <form id="jobForm">
+                <input type="hidden" id="jId">
+                <div class="form-group"><label>Job Title</label><input type="text" id="jTitle" required></div>
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex:1;"><label>Location</label><input type="text" id="jLocation" required></div>
+                    <div class="form-group" style="flex:1;"><label>Salary Range</label><input type="text" id="jSalary"></div>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex:1;"><label>Job Type</label><select id="jType"><option>Full Time</option><option>Contract</option><option>Remote</option></select></div>
+                    <div class="form-group" style="flex:1;"><label>Deadline</label><input type="date" id="jDeadline" required></div>
+                </div>
+                <div class="form-group"><label>Description</label><textarea id="jDesc" style="height:120px;" required></textarea></div>
+                <button type="submit" class="btn-primary" style="width:100%; justify-content: center;" id="jobSubmitBtn">Post Job</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="trainingModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('trainingModal')">&times;</button>
+            <h3 id="trainingModalTitle" style="margin-top:0; color: #1e293b;">Add Training Session</h3>
+            <form id="trainingForm">
+                <input type="hidden" id="tId">
+                <div class="form-group"><label>Workshop Title</label><input type="text" id="tTitle" required placeholder="e.g. Advanced Leadership Skills"></div>
+                
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex:1;"><label>Date</label><input type="date" id="tDate" required></div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Category</label>
+                        <select id="tCategory">
+                            <option value="Leadership">Leadership</option>
+                            <option value="HR">HR & Compliance</option>
+                            <option value="Sales">Sales</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex:1;"><label>Location</label><input type="text" id="tLocation" required value="Accra"></div>
+                    <div class="form-group" style="flex:1;"><label>Duration</label><input type="text" id="tDuration" placeholder="e.g. 2 Days"></div>
+                </div>
+
+                <div class="form-group"><label>Image URL</label><input type="text" id="tImage" placeholder="https://..."></div>
+                <div class="form-group"><label>Description</label><textarea id="tDesc" style="height:100px;" required></textarea></div>
+                
+                <button type="submit" class="btn-primary" style="width:100%; justify-content: center;" id="trainingSubmitBtn">Save Training</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCkjpjzpHUGSOi6D2vGrZtRmyBqmFYgqME",
+            authDomain: "seth-consulting-gh-8ee83.firebaseapp.com",
+            projectId: "seth-consulting-gh-8ee83",
+            storageBucket: "seth-consulting-gh-8ee83.firebasestorage.app",
+            messagingSenderId: "396369789678",
+            appId: "1:396369789678:web:e321326688db45ea0de9ff"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // --- AUTH & LOGOUT ---
+        onAuthStateChanged(auth, u => { if(!u) window.location.href="../index.html"; else loadMessages(); });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if(confirm("Are you sure you want to log out?")) {
+                signOut(auth).then(() => window.location.href="../index.html");
+            }
+        });
+
+        // --- NAVIGATION ---
+        window.switchTab = (t) => {
+            document.querySelectorAll('.dashboard-section').forEach(e=>e.classList.remove('active'));
+            document.querySelectorAll('.sidebar-item').forEach(e=>e.classList.remove('active'));
+            document.getElementById(t+'Section').classList.add('active');
+            
+            const items = document.querySelectorAll('.sidebar-item');
+            // Updated Map to include 'trainings'
+            const map = {'messages':0, 'jobs':1, 'trainings':2, 'applications':3, 'content':4};
+            if(map[t] !== undefined) items[map[t]].classList.add('active');
+
+            if(t === 'messages') loadMessages();
+            if(t === 'jobs') loadJobs();
+            if(t === 'trainings') loadTrainings(); // NEW
+            if(t === 'applications') loadApplications();
+            if(t === 'content') loadSiteContent();
+            
+            const titles = {
+                messages: 'Contact Messages', 
+                jobs: 'Manage Jobs', 
+                trainings: 'Manage Trainings', 
+                applications: 'Candidate Applications', 
+                content: 'Edit About Page'
+            };
+            document.getElementById('pageTitle').innerText = titles[t];
+        };
+
+        window.closeModal = (id) => document.getElementById(id).classList.remove('show');
+        
+        // --- EXISTING JOB MODAL ---
+        window.openJobModal = (id = null, data = null) => { 
+            const form = document.getElementById('jobForm');
+            const title = document.getElementById('jobModalTitle');
+            const btn = document.getElementById('jobSubmitBtn');
+            const hiddenId = document.getElementById('jId');
+
+            if (id && data) {
+                title.innerText = "Edit Job Details";
+                btn.innerText = "Update Job";
+                hiddenId.value = id;
+                document.getElementById('jTitle').value = data.title;
+                document.getElementById('jLocation').value = data.location;
+                document.getElementById('jSalary').value = data.salary;
+                document.getElementById('jType').value = data.type;
+                document.getElementById('jDeadline').value = data.deadline;
+                document.getElementById('jDesc').value = data.description;
+            } else {
+                title.innerText = "Post New Job";
+                btn.innerText = "Post Job";
+                hiddenId.value = "";
+                form.reset();
+            }
+            document.getElementById('jobModal').classList.add('show'); 
+        };
+
+        // --- NEW TRAINING MODAL LOGIC ---
+        window.openTrainingModal = (id = null, data = null) => {
+            const form = document.getElementById('trainingForm');
+            const title = document.getElementById('trainingModalTitle');
+            const btn = document.getElementById('trainingSubmitBtn');
+            const hiddenId = document.getElementById('tId');
+
+            if (id && data) {
+                title.innerText = "Edit Training";
+                btn.innerText = "Update Training";
+                hiddenId.value = id;
+                document.getElementById('tTitle').value = data.title;
+                // Note: We don't have the original YYYY-MM-DD stored easily if we only stored "12" and "OCT"
+                // Ideally, you'd store the full date timestamp too, but for now we just let them pick a new date if editing
+                document.getElementById('tCategory').value = data.category;
+                document.getElementById('tLocation').value = data.location;
+                document.getElementById('tDuration').value = data.duration;
+                document.getElementById('tImage').value = data.image_url;
+                document.getElementById('tDesc').value = data.description;
+            } else {
+                title.innerText = "Add Training Session";
+                btn.innerText = "Save Training";
+                hiddenId.value = "";
+                form.reset();
+            }
+            document.getElementById('trainingModal').classList.add('show');
+        };
+
+        // --- MESSAGES ---
+        async function loadMessages() {
+            const tbody = document.getElementById('messagesTableBody');
+            tbody.innerHTML = "";
+            const q = query(collection(db, "messages"), orderBy("timestamp", "desc"));
+            
+            try {
+                const s = await getDocs(q);
+                document.getElementById('msgLoading').style.display = 'none';
+
+                if(s.empty) {
+                    tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; padding:30px; color:#94a3b8;'>No messages received yet.</td></tr>";
+                    return;
+                }
+                
+                s.forEach(snap => {
+                    const d = snap.data();
+                    const tr = document.createElement('tr');
+                    const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${d.email}&su=Re: Inquiry via SETH Consulting&body=Hi ${d.name || ''},\n\n`;
+
+                    tr.innerHTML = `
+                        <td>${d.timestamp ? new Date(d.timestamp.seconds*1000).toLocaleDateString() : 'N/A'}</td>
+                        <td><strong>${d.name || 'No Name'}</strong></td>
+                        <td>${d.subject || 'General Inquiry'}</td>
+                        <td>${d.email}</td>
+                        <td title="${d.message}" style="color:#64748b;">${d.message ? d.message.substring(0,40)+'...' : 'No Content'}</td>
+                        <td>
+                            <a href="${gmailLink}" target="_blank" class="btn-reply"><i class="fas fa-reply"></i> &nbsp;Reply</a>
+                            <button class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+                        </td>
+                    `;
+                    tr.querySelector('.btn-delete').onclick = async () => {
+                        if(confirm('Permanently delete this message?')) {
+                            await deleteDoc(doc(db, "messages", snap.id));
+                            tr.remove(); 
+                        }
+                    };
+                    tbody.appendChild(tr);
+                });
+            } catch(e) { document.getElementById('msgLoading').innerText = "Error loading."; }
+        }
+
+        // --- JOBS ---
+        async function loadJobs() {
+            const tbody = document.getElementById('jobsTableBody');
+            tbody.innerHTML = "";
+            const q = query(collection(db, "jobs"), orderBy("timestamp", "desc"));
+            const s = await getDocs(q);
+            document.getElementById('jobsLoading').style.display = 'none';
+            
+            if(s.empty) { tbody.innerHTML = "<tr><td colspan='5' style='text-align:center; padding:30px; color:#94a3b8;'>No jobs posted.</td></tr>"; return; }
+
+            s.forEach(snap => {
+                const d = snap.data();
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${d.title}</b></td>
+                    <td>${d.location}</td>
+                    <td><span style="background:#f1f5f9; padding:4px 8px; border-radius:4px; font-size:0.85rem;">${d.type}</span></td>
+                    <td>${d.deadline}</td>
+                    <td>
+                        <button class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+                    </td>`;
+                
+                tr.querySelector('.btn-edit').onclick = () => openJobModal(snap.id, d);
+                tr.querySelector('.btn-delete').onclick = async () => { 
+                    if(confirm('Delete this job posting?')) { 
+                        await deleteDoc(doc(db,"jobs",snap.id)); 
+                        loadJobs(); 
+                    }
+                };
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- NEW: TRAININGS LOGIC ---
+        async function loadTrainings() {
+            const tbody = document.getElementById('trainingsTableBody');
+            tbody.innerHTML = "";
+            const q = query(collection(db, "trainings")); // You can add orderBy here if you store a real date timestamp
+            const s = await getDocs(q);
+            document.getElementById('trainingsLoading').style.display = 'none';
+
+            if(s.empty) { tbody.innerHTML = "<tr><td colspan='5' style='text-align:center; padding:30px; color:#94a3b8;'>No trainings scheduled.</td></tr>"; return; }
+
+            s.forEach(snap => {
+                const d = snap.data();
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${d.title}</b></td>
+                    <td>${d.day} ${d.month}</td>
+                    <td><span style="background:#f1f5f9; padding:4px 8px; border-radius:4px; font-size:0.85rem;">${d.category}</span></td>
+                    <td>${d.location}</td>
+                    <td>
+                        <button class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+                    </td>`;
+                
+                tr.querySelector('.btn-edit').onclick = () => openTrainingModal(snap.id, d);
+                tr.querySelector('.btn-delete').onclick = async () => { 
+                    if(confirm('Delete this training session?')) { 
+                        await deleteDoc(doc(db,"trainings",snap.id)); 
+                        loadTrainings(); 
+                    }
+                };
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('trainingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('trainingSubmitBtn');
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            try {
+                const tId = document.getElementById('tId').value;
+                const rawDate = document.getElementById('tDate').value; // YYYY-MM-DD
+                
+                // Convert Date to Day/Month for frontend display
+                const dateObj = new Date(rawDate);
+                const day = String(dateObj.getDate()).padStart(2, '0');
+                const month = dateObj.toLocaleString('default', { month: 'short' }).toUpperCase();
+
+                const trainingData = {
+                    title: document.getElementById('tTitle').value,
+                    category: document.getElementById('tCategory').value,
+                    location: document.getElementById('tLocation').value,
+                    duration: document.getElementById('tDuration').value,
+                    image_url: document.getElementById('tImage').value,
+                    description: document.getElementById('tDesc').value,
+                    day: day,
+                    month: month
+                };
+
+                if (tId) {
+                    await updateDoc(doc(db, "trainings", tId), trainingData);
+                    alert("Training Updated Successfully!");
+                } else {
+                    await addDoc(collection(db, "trainings"), trainingData);
+                    alert("Training Created Successfully!");
+                }
+                
+                window.closeModal('trainingModal');
+                loadTrainings();
+            } catch(err) { 
+                alert("Error: " + err.message); 
+            }
+            btn.disabled = false;
+        });
+
+        // --- APPLICATIONS ---
+        async function loadApplications() {
+            const tbody = document.getElementById('appTableBody');
+            tbody.innerHTML = "";
+            const q = query(collection(db, "applications"), orderBy("timestamp", "desc")); 
+            try {
+                const s = await getDocs(q);
+                document.getElementById('appLoading').style.display = 'none';
+                if (s.empty) { tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; padding:30px; color:#94a3b8;'>No applications received yet.</td></tr>"; return; }
+
+                s.forEach(snap => {
+                    const d = snap.data();
+                    const tr = document.createElement('tr');
+                    const dateStr = d.timestamp ? new Date(d.timestamp.seconds*1000).toLocaleDateString() : "N/A";
+                    const status = d.status || "Pending"; 
+                    const statusOptions = ['Pending', 'Reviewed', 'Interview', 'Rejected'];
+                    let selectHtml = `<select class="status-select ${status.toLowerCase()}">`;
+                    statusOptions.forEach(opt => {
+                        selectHtml += `<option value="${opt}" ${status === opt ? 'selected' : ''}>${opt}</option>`;
+                    });
+                    selectHtml += `</select>`;
+
+                    tr.innerHTML = `
+                        <td>${dateStr}</td>
+                        <td><strong>${d.jobTitle}</strong></td>
+                        <td>${d.name}<br><span style="font-size:0.8rem; color:#64748b;">${d.email}</span></td>
+                        <td>${d.cvUrl ? `<a href="${d.cvUrl}" target="_blank" style="color:#2563eb; text-decoration:none;"><i class="fas fa-file-pdf"></i> View CV</a>` : 'No CV'}</td>
+                        <td>${selectHtml}</td>
+                        <td><button class="action-btn btn-delete"><i class="fas fa-trash"></i></button></td>
+                    `;
+                    
+                    const selectEl = tr.querySelector('select');
+                    selectEl.addEventListener('change', async (e) => {
+                        const newStatus = e.target.value;
+                        selectEl.className = `status-select ${newStatus.toLowerCase()}`;
+                        try {
+                            await updateDoc(doc(db, "applications", snap.id), { status: newStatus });
+                        } catch(err) { alert("Failed to update status"); }
+                    });
+
+                    tr.querySelector('.btn-delete').onclick = async () => { 
+                        if(confirm('Permanently delete this application?')) { await deleteDoc(doc(db,"applications",snap.id)); loadApplications(); }
+                    };
+                    tbody.appendChild(tr);
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        // --- CONTENT LOGIC ---
+        async function loadSiteContent() {
+            const docRef = doc(db, "site_content", "about_page");
+            const docSnap = await getDoc(docRef);
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                document.getElementById('cStoryTitle').value = data.story_title || "";
+                document.getElementById('cStoryBody').value = data.story_content || "";
+                document.getElementById('cMission').value = data.mission || "";
+                document.getElementById('cVision').value = data.vision || "";
+                document.getElementById('cValIntegrity').value = data.val_integrity || "";
+                document.getElementById('cValInnovation').value = data.val_innovation || "";
+                document.getElementById('cValCollaboration').value = data.val_collaboration || "";
+                document.getElementById('cValExcellence').value = data.val_excellence || "";
+            }
+        }
+
+        document.getElementById('contentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('saveContentBtn');
+            btn.innerText = "Saving Changes...";
+            btn.disabled = true;
+            try {
+                await setDoc(doc(db, "site_content", "about_page"), {
+                    story_title: document.getElementById('cStoryTitle').value,
+                    story_content: document.getElementById('cStoryBody').value,
+                    mission: document.getElementById('cMission').value,
+                    vision: document.getElementById('cVision').value,
+                    val_integrity: document.getElementById('cValIntegrity').value,
+                    val_innovation: document.getElementById('cValInnovation').value,
+                    val_collaboration: document.getElementById('cValCollaboration').value,
+                    val_excellence: document.getElementById('cValExcellence').value,
+                    last_updated: serverTimestamp()
+                });
+                alert("Website content updated successfully!");
+            } catch (e) { alert(e.message); }
+            btn.innerText = "Save All Changes";
+            btn.disabled = false;
+        });
+
+        // --- JOB FORM SUBMIT ---
+        document.getElementById('jobForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('jobSubmitBtn');
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            try {
+                const jobId = document.getElementById('jId').value;
+                const jobData = {
+                    title: document.getElementById('jTitle').value,
+                    location: document.getElementById('jLocation').value,
+                    salary: document.getElementById('jSalary').value,
+                    type: document.getElementById('jType').value,
+                    deadline: document.getElementById('jDeadline').value,
+                    description: document.getElementById('jDesc').value,
+                };
+
+                if (jobId) {
+                    await updateDoc(doc(db, "jobs", jobId), jobData);
+                    alert("Job Updated Successfully!");
+                } else {
+                    jobData.timestamp = serverTimestamp();
+                    await addDoc(collection(db, "jobs"), jobData);
+                    alert("Job Posted Successfully!");
+                }
+                
+                window.closeModal('jobModal');
+                loadJobs();
+            } catch(err) { 
+                alert("Error: " + err.message); 
+            }
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>

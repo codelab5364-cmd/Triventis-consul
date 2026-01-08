@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights & News - SETH Consulting Ghana Limited</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- Page Header --- */
+        .page-header {
+            height: 350px;
+            background: linear-gradient(rgba(13, 44, 86, 0.9), rgba(13, 44, 86, 0.8)), url('https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px; 
+        }
+        .page-header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.1rem; max-width: 600px; margin: 0 auto; opacity: 0.9; }
+
+        /* --- Layout Grid --- */
+        .insights-layout {
+            display: grid;
+            grid-template-columns: 3fr 1fr; /* Main content vs Sidebar */
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        /* --- Featured Post --- */
+        .featured-post {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .featured-img {
+            height: 400px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .featured-content {
+            padding: 30px;
+            position: relative;
+        }
+        .category-tag {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .post-date { color: #888; font-size: 0.9rem; margin-left: 10px; }
+
+        /* --- Article Grid --- */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .article-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .article-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .article-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .article-content h3 { font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4; color: var(--primary-color); }
+        .article-content p { font-size: 0.95rem; color: #666; margin-bottom: 20px; flex-grow: 1; }
+        .read-more { color: var(--primary-color); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; }
+        .read-more:hover { text-decoration: underline; }
+
+        /* --- Sidebar --- */
+        .sidebar-widget {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .sidebar-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .category-list { list-style: none; }
+        .category-list li { margin-bottom: 10px; border-bottom: 1px solid #e9ecef; padding-bottom: 10px; }
+        .category-list li:last-child { border-bottom: none; }
+        .category-list a { color: #555; text-decoration: none; display: flex; justify-content: space-between; }
+        .category-list a:hover { color: var(--primary-color); }
+        .cat-count { background: #e9ecef; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; }
+
+        /* --- Newsletter Form --- */
+        .newsletter-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .insights-layout { grid-template-columns: 1fr; }
+            .featured-img { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="MGA Logo" onerror="this.style.display='none'"> 
+            <div>TRIVENTIS CONSULTING <span>LTD</span></div>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html" class="nav-link">Services <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="strategy.html">Strategy & Leadership</a></li>
+                    <li><a href="entrepreneurial-support.html">Entrepreneurial Support</a></li>
+                    <li><a href="hr-solutions.html">HR Solutions</a></li>
+                    <li><a href="research-development.html">Research & Development</a></li>
+                    <li><a href="sales-outsourcing.html">Sales Outsourcing</a></li>
+                </ul>
+            </li>
+            <li><a href="trainings.html" class="nav-link">Trainings</a></li>
+            <li><a href="careers.html" class="nav-link">Careers</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="insights.html" class="nav-link active">Insights <span class="badge-new">NEW</span></a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="search-icon" id="searchIcon"><i class="fas fa-search"></i></div>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+        
+        <div class="search-box" id="searchBox">
+            <div class="container">
+                <input type="text" placeholder="Type here to search...">
+                <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="container">
+        <h1>Insights & News</h1>
+        <p>Market trends, expert opinions, and the latest updates from the world of business management and HR in Ghana.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        
+        <div class="insights-layout">
+            
+            <div class="main-content">
+                
+                <div class="featured-post">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Featured Article" class="featured-img">
+                    <div class="featured-content">
+                        <span class="category-tag">Strategy</span>
+                        <span class="post-date"><i class="far fa-calendar-alt"></i> December 10, 2024</span>
+                        <h2>Navigating Economic Shifts: A Guide for Ghanaian SMEs in 2025</h2>
+                        <p style="margin: 15px 0; color: #555;">As global markets fluctuate, local businesses face unique challenges. Our senior strategy consultant breaks down actionable steps for resilience, focusing on cost optimization and digital transformation...</p>
+                        <a href="#" class="btn">Read Full Article</a>
+                    </div>
+                </div>
+
+                <div class="section-subtitle">
+                    <h3>Latest Articles</h3>
+                </div>
+
+                <div class="article-grid">
+                    
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="HR Article" class="article-img">
+                        <div class="article-content">
+                            <span class="category-tag" style="background: #e3f2fd; color: #0d47a1;">HR Solutions</span>
+                            <h3>The Future of Remote Work in West Africa</h3>
+                            <p>Is hybrid work here to stay? We analyze data from 50+ local companies to understand the shifting workforce dynamics.</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right" style="margin-left:5px; font-size:0.8rem;"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Training Article" class="article-img">
+                        <div class="article-content">
+                            <span class="category-tag" style="background: #e8f5e9; color: #1b5e20;">Capacity Building</span>
+                            <h3>Top 5 Soft Skills Employers Look For</h3>
+                            <p>Technical skills get you the interview, but soft skills get you the job. Discover what top recruiters are prioritizing.</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right" style="margin-left:5px; font-size:0.8rem;"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Company News" class="article-img">
+                        <div class="article-content">
+                            <span class="category-tag" style="background: #fff3e0; color: #e65100;">Company News</span>
+                            <h3>MGA Consulting Expands to Takoradi</h3>
+                            <p>We are thrilled to announce the opening of our new branch to better serve the oil and gas sector.</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right" style="margin-left:5px; font-size:0.8rem;"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sales Article" class="article-img">
+                        <div class="article-content">
+                            <span class="category-tag" style="background: #f3e5f5; color: #4a148c;">Sales</span>
+                            <h3>Outsourcing vs. In-house Sales Teams</h3>
+                            <p>A comparative analysis of cost, control, and conversion rates for mid-sized enterprises.</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right" style="margin-left:5px; font-size:0.8rem;"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 40px; text-align: center;">
+                    <a href="#" class="btn btn-outline">Load More Articles</a>
+                </div>
+
+            </div>
+
+            <div class="sidebar">
+                
+                <div class="sidebar-widget">
+                    <h4 class="sidebar-title">Search</h4>
+                    <form action="#" style="position: relative;">
+                        <input type="text" placeholder="Search articles..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        <button style="position: absolute; right: 10px; top: 10px; background: none; border: none; color: #888;"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h4 class="sidebar-title">Categories</h4>
+                    <ul class="category-list">
+                        <li><a href="#">Strategy & Leadership <span class="cat-count">12</span></a></li>
+                        <li><a href="#">HR Solutions <span class="cat-count">8</span></a></li>
+                        <li><a href="#">Market Research <span class="cat-count">5</span></a></li>
+                        <li><a href="#">Capacity Building <span class="cat-count">15</span></a></li>
+                        <li><a href="#">Company News <span class="cat-count">3</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget" style="background-color: var(--primary-color); color: white;">
+                    <h4 class="sidebar-title" style="border-color: white; color: white;">Newsletter</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px; opacity: 0.9;">Subscribe to get the latest insights delivered directly to your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit" class="btn" style="width: 100%; background: var(--secondary-color); color: var(--primary-color);">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-logo">SETH Consulting</h3>
+                <p>Delivering excellence in HR, Management, and Strategic Training across Ghana and beyond.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> <span>Accra, Ghana</span></li>
+                    <li><i class="fas fa-phone-alt"></i> <a href="tel:+233000000000">+233 (0) 00 000 0000</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@mgaconsulting.com">info@mgaconsulting.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SETH Consulting Ghana. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/233243784721" target="_blank" class="float-btn whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    // --- Shared Navigation Logic ---
+    const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const closeSearch = document.getElementById('closeSearch');
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    if(searchIcon) {
+        searchIcon.addEventListener('click', () => {
+            searchBox.classList.toggle('active');
+            if (searchBox.classList.contains('active')) setTimeout(() => searchBox.querySelector('input').focus(), 100);
+        });
+    }
+    if(closeSearch) closeSearch.addEventListener('click', () => searchBox.classList.remove('active'));
+    
+    if(hamburger) {
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if(searchBox) searchBox.classList.remove('active');
+        });
+    }
+</script>
+
+</body>
+</html>
